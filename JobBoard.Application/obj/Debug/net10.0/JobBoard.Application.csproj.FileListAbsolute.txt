@@ -13,3 +13,4 @@
 /Users/hassankoraim/RiderProjects/JobBoard.Application/obj/Debug/net10.0/refint/JobBoard.Application.dll
 /Users/hassankoraim/RiderProjects/JobBoard.Application/obj/Debug/net10.0/JobBoard.Application.pdb
 /Users/hassankoraim/RiderProjects/JobBoard.Application/obj/Debug/net10.0/ref/JobBoard.Application.dll
+/Users/hassankoraim/RiderProjects/JobBoard.Application/obj/Debug/net10.0/JobBoard.Application.sourcelink.json

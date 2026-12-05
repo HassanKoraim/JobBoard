@@ -63,3 +63,4 @@
 /Users/hassankoraim/RiderProjects/JobBoard.Infrastructure/bin/Debug/net10.0/BuildHost-netcore/zh-Hant/System.CommandLine.resources.dll
 /Users/hassankoraim/RiderProjects/JobBoard.Infrastructure/bin/Debug/net10.0/JobBoard.Infrastructure.runtimeconfig.json
 /Users/hassankoraim/RiderProjects/JobBoard.Infrastructure/obj/Debug/net10.0/JobBoard.Infrastructure.genruntimeconfig.cache
+/Users/hassankoraim/RiderProjects/JobBoard.Infrastructure/obj/Debug/net10.0/JobBoard.Infrastructure.sourcelink.json

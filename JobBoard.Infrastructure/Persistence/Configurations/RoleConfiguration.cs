@@ -15,7 +15,7 @@ public class RoleConfiguration  : IEntityTypeConfiguration<Role>
         builder.Property(p => p.Description).HasMaxLength(255);
         
         builder.Property(p => p.CreatedAt).IsRequired();
-        builder.Property(p => p.UpdatedAt).IsRequired();
-        builder.Property(p => p.DeletedAt).IsRequired();
+        builder.Property(p => p.UpdatedAt);
+        builder.Property(p => p.DeletedAt);
     }
 }

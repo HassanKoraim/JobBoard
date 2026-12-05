@@ -20,8 +20,8 @@ public class RolePermissionConfiguration : IEntityTypeConfiguration<RolePermissi
             .OnDelete(DeleteBehavior.Restrict);
         
         builder.Property(p => p.CreatedAt).IsRequired();
-        builder.Property(p => p.UpdatedAt).IsRequired();
-        builder.Property(p => p.DeletedAt).IsRequired();
-        
+        builder.Property(p => p.UpdatedAt);
+        builder.Property(p => p.DeletedAt);
+
     }
 }
