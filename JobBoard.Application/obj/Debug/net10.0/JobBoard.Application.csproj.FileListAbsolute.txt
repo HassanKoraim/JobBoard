@@ -1,0 +1,15 @@
+/Users/hassankoraim/RiderProjects/JobBoard.Application/bin/Debug/net10.0/JobBoard.Application.deps.json
+/Users/hassankoraim/RiderProjects/JobBoard.Application/bin/Debug/net10.0/JobBoard.Application.dll
+/Users/hassankoraim/RiderProjects/JobBoard.Application/bin/Debug/net10.0/JobBoard.Application.pdb
+/Users/hassankoraim/RiderProjects/JobBoard.Application/bin/Debug/net10.0/JobBoard.Domain.dll
+/Users/hassankoraim/RiderProjects/JobBoard.Application/bin/Debug/net10.0/JobBoard.Domain.pdb
+/Users/hassankoraim/RiderProjects/JobBoard.Application/obj/Debug/net10.0/JobBoard.Application.csproj.AssemblyReference.cache
+/Users/hassankoraim/RiderProjects/JobBoard.Application/obj/Debug/net10.0/JobBoard.Application.GeneratedMSBuildEditorConfig.editorconfig
+/Users/hassankoraim/RiderProjects/JobBoard.Application/obj/Debug/net10.0/JobBoard.Application.AssemblyInfoInputs.cache
+/Users/hassankoraim/RiderProjects/JobBoard.Application/obj/Debug/net10.0/JobBoard.Application.AssemblyInfo.cs
+/Users/hassankoraim/RiderProjects/JobBoard.Application/obj/Debug/net10.0/JobBoard.Application.csproj.CoreCompileInputs.cache
+/Users/hassankoraim/RiderProjects/JobBoard.Application/obj/Debug/net10.0/JobBoard.93A6DEA3.Up2Date
+/Users/hassankoraim/RiderProjects/JobBoard.Application/obj/Debug/net10.0/JobBoard.Application.dll
+/Users/hassankoraim/RiderProjects/JobBoard.Application/obj/Debug/net10.0/refint/JobBoard.Application.dll
+/Users/hassankoraim/RiderProjects/JobBoard.Application/obj/Debug/net10.0/JobBoard.Application.pdb
+/Users/hassankoraim/RiderProjects/JobBoard.Application/obj/Debug/net10.0/ref/JobBoard.Application.dll

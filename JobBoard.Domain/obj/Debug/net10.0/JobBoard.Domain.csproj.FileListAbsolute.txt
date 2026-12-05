@@ -1,0 +1,11 @@
+/Users/hassankoraim/RiderProjects/JobBoard.Domain/bin/Debug/net10.0/JobBoard.Domain.deps.json
+/Users/hassankoraim/RiderProjects/JobBoard.Domain/bin/Debug/net10.0/JobBoard.Domain.dll
+/Users/hassankoraim/RiderProjects/JobBoard.Domain/bin/Debug/net10.0/JobBoard.Domain.pdb
+/Users/hassankoraim/RiderProjects/JobBoard.Domain/obj/Debug/net10.0/JobBoard.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/hassankoraim/RiderProjects/JobBoard.Domain/obj/Debug/net10.0/JobBoard.Domain.AssemblyInfoInputs.cache
+/Users/hassankoraim/RiderProjects/JobBoard.Domain/obj/Debug/net10.0/JobBoard.Domain.AssemblyInfo.cs
+/Users/hassankoraim/RiderProjects/JobBoard.Domain/obj/Debug/net10.0/JobBoard.Domain.csproj.CoreCompileInputs.cache
+/Users/hassankoraim/RiderProjects/JobBoard.Domain/obj/Debug/net10.0/JobBoard.Domain.dll
+/Users/hassankoraim/RiderProjects/JobBoard.Domain/obj/Debug/net10.0/refint/JobBoard.Domain.dll
+/Users/hassankoraim/RiderProjects/JobBoard.Domain/obj/Debug/net10.0/JobBoard.Domain.pdb
+/Users/hassankoraim/RiderProjects/JobBoard.Domain/obj/Debug/net10.0/ref/JobBoard.Domain.dll
