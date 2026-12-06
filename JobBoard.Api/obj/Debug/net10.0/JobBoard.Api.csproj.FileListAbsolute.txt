@@ -246,3 +246,6 @@
 /Users/hassankoraim/RiderProjects/JobBoard.Api/bin/Debug/net10.0/runtimes/win-x64/native/e_sqlite3.dll
 /Users/hassankoraim/RiderProjects/JobBoard.Api/bin/Debug/net10.0/runtimes/win-x86/native/e_sqlite3.dll
 /Users/hassankoraim/RiderProjects/JobBoard.Api/obj/Debug/net10.0/JobBoard.Api.sourcelink.json
+/Users/hassankoraim/RiderProjects/JobBoard.Api/bin/Debug/net10.0/MediatR.dll
+/Users/hassankoraim/RiderProjects/JobBoard.Api/bin/Debug/net10.0/MediatR.Contracts.dll
+/Users/hassankoraim/RiderProjects/JobBoard.Api/bin/Debug/net10.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
