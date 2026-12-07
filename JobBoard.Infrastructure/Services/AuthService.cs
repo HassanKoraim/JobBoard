@@ -23,9 +23,34 @@ public class AuthService : IAuthService
         _context = context;
         _configuration = configuration;
     }
-    public Task<AuthResponse> LoginAsync(LoginRequest request)
+    public async Task<AuthResponse>? LoginAsync(LoginRequest? request)
     {
-        throw new NotImplementedException();
+        if(request == null)
+            throw new ArgumentNullException(nameof(request));
+        var user = await _context.Users.
+            FirstOrDefaultAsync(u => u.Email == request.Email.Trim().ToLowerInvariant());
+        if (user == null)
+        {
+            throw new InvalidOperationException("Email is invalid.");
+        }
+        var verification = _passwordHasher.VerifyHashedPassword(user, user.Password, request.Password);
+        if (verification == PasswordVerificationResult.Failed)
+        {
+            throw new InvalidOperationException("Password do not match.");
+        }
+        else
+        {
+            var userRole = await _context.UserRoles.Include(ur => ur.Role)
+                .ThenInclude(r => r.RolePermissions)
+                .ThenInclude(rp => rp.Permission)
+                .FirstOrDefaultAsync(r => r.UserId == user.Id);
+           var roleName = userRole.Role.Name.ToString();
+           var permissions = userRole.Role.RolePermissions.Select(rp => rp.Permission.Name.ToString());
+            var token = GenerateJwtToken(user, roleName, permissions);
+            return new AuthResponse(user.Id, user.Name, user.Email,roleName,permissions, token);
+        }
+
+        return null;
     }
 
     public async Task<AuthResponse> RegisterAsync(RegisterRequest request)
@@ -58,7 +83,7 @@ public class AuthService : IAuthService
            var roleName = role.Name.ToString();
            var permissions = role.RolePermissions.Select(rp => rp.Permission.Name.ToString());
            var token = GenerateJwtToken(user, roleName, permissions);
-           return new AuthResponse ( user.Id, user.Name, user.Email, roleName, token);
+           return new AuthResponse ( user.Id, user.Name, user.Email, roleName, permissions,token);
     }
 
     private string GenerateJwtToken(User user, string roleName, IEnumerable<string> permissions)
@@ -74,6 +99,9 @@ public class AuthService : IAuthService
             new (ClaimTypes.Name, user.Name),
             new(ClaimTypes.Role, roleName)
         };
+        claims.AddRange(permissions
+            .Distinct()
+            .Select(p => new Claim("permission", p)));
         var token = new JwtSecurityToken(
             issuer: _configuration["Jwt:Issuer"],
             audience: _configuration["Jwt:Audience"],

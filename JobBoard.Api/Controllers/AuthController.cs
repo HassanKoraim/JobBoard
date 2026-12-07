@@ -15,16 +15,28 @@ public class AuthController : ControllerBase
         
             _authService = authService;
         }
-
-        [HttpPost("Register")]
-        public async Task<IActionResult> Register(RegisterRequest? dto)
+        [HttpPost("Login")]
+        public async Task<IActionResult> Login(LoginRequest dto)
         {
-            if(dto == null)
+            try
             {
-                return BadRequest("Invalid user data.");
+                var response = await _authService.LoginAsync(dto);
+                return Ok(response);
             }
-
-            var result = _authService.RegisterAsync(dto);
-            return Ok(result);
+            catch (InvalidOperationException ex)
+            {
+                return Unauthorized(new { message = ex.Message });
+            }
         }
+        // [HttpPost("Register")]
+        // public async Task<IActionResult> Register(RegisterRequest? dto)
+        // {
+        //     if(dto == null)
+        //     {
+        //         return BadRequest("Invalid user data.");
+        //     }
+        //
+        //     var result = _authService.RegisterAsync(dto);
+        //     return Ok(result);
+        // }
 }

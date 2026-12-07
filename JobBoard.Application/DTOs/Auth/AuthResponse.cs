@@ -6,5 +6,6 @@ public record AuthResponse
      string Name,
      string Email,
      string Role ,
+     IEnumerable<string> Permissions ,
      string Token
 );
