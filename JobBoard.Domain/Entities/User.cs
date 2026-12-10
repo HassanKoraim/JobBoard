@@ -8,9 +8,8 @@ public class User
     public string Password { get; set; }
     
     public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
-
+    public List<RefreshToken>? RefreshTokens { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.Now;
     public DateTime? UpdatedAt { get; set; } = null;
     public DateTime? DeletedAt { get; set; } = null;
 }
-    
