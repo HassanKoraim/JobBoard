@@ -25,54 +25,94 @@ public class AuthService : IAuthService
         _context = context;
         _configuration = configuration;
     }
-    public async Task<AuthResponse>? LoginAsync(LoginRequest? request)
+   public async Task<AuthResponse>? LoginAsync(LoginRequest? request)
+{
+    if (request is null)
+        throw new ArgumentNullException(nameof(request));
+
+    // 1. Check if user can login
+    var user = await AuthenticateUserAsync(request.Email, request.Password);
+
+    // 2. Load permissions & roles
+    var (roleName, permissions) = await LoadUserRoleAndPermissionsAsync(user);
+
+    // 3. Generate tokens
+    return await BuildAuthResponseWithTokensAsync(user, roleName, permissions);
+}
+
+private async Task<User> AuthenticateUserAsync(string email, string password)
+{
+    var normalizedEmail = email.Trim().ToLowerInvariant();
+
+    var user = await _context.Users
+                   .Include(u => u.RefreshTokens)
+                   .FirstOrDefaultAsync(u => u.Email == normalizedEmail)
+               ?? throw new UnauthorizedAccessException("Invalid email or password.");
+
+    var verification = _passwordHasher.VerifyHashedPassword(user, user.Password, password);
+    if (verification == PasswordVerificationResult.Failed)
     {
-        if(request is null)
-            throw new ArgumentNullException(nameof(request));
-        var normalizedEmail = request.Email.Trim().ToLowerInvariant();
-        var user = await _context.Users
-                       .Include(user => user.RefreshTokens)
-                       .Include(u => u.UserRoles)
-                             .ThenInclude(ur => ur.Role)
-                                  .ThenInclude(r => r.RolePermissions)
-                                        .ThenInclude(rp => rp.Permission)
-                       .FirstOrDefaultAsync(u => u.Email == normalizedEmail)
-                   ?? throw new UnauthorizedAccessException("Invalid email or password.");
-       
-        var verification = _passwordHasher.VerifyHashedPassword(user, user.Password, request.Password);
-        if (verification == PasswordVerificationResult.Failed)
-        {
-            throw new UnauthorizedAccessException("Invalid email or password.");
-        }
-        var userRole = user.UserRoles.FirstOrDefault()
-                       ?? throw new InvalidOperationException("User Role not found.");
-       var roleName = userRole.Role.Name.ToString();
-       var permissions = userRole.Role.RolePermissions
-           .Select(rp => rp.Permission.Name.ToString()).ToList();
-        var authResponse = new AuthResponse();
-        authResponse.UserId = user.Id;
-        authResponse.UserName = user.Name;
-        authResponse.Email = user.Email;
-        authResponse.Role = roleName;
-        authResponse.Permissions = permissions;
-        authResponse.IsAuthenticated = true;
-        authResponse.Token = GenerateJwtToken(user, roleName, permissions);
-        var activeRefreshToken = user.RefreshTokens.FirstOrDefault(t => t.IsActive);
-        if (activeRefreshToken != null)
-        {
-            authResponse.RefreshToken = activeRefreshToken.Token;
-            authResponse.RefreshTokenExpiration = activeRefreshToken.ExpiresOn;
-        }
-        else
-        {
-            var refreshToken = GenerateRefreshToken();
-            authResponse.RefreshToken = refreshToken.Token;
-            authResponse.RefreshTokenExpiration = refreshToken.ExpiresOn;
-            user.RefreshTokens.Add(refreshToken);
-            await _context.SaveChangesAsync();
-        }
-        return authResponse;
+        throw new UnauthorizedAccessException("Invalid email or password.");
     }
+
+    return user;
+}
+
+private async Task<(string RoleName, List<string> Permissions)> LoadUserRoleAndPermissionsAsync(User user)
+{
+    await _context.Entry(user)
+        .Collection(u => u.UserRoles)
+        .Query()
+        .Include(ur => ur.Role)
+            .ThenInclude(r => r.RolePermissions)
+                .ThenInclude(rp => rp.Permission)
+        .LoadAsync();
+
+    var userRole = user.UserRoles.FirstOrDefault()
+                   ?? throw new InvalidOperationException("User Role not found.");
+
+    var roleName = userRole.Role.Name.ToString();
+    var permissions = userRole.Role.RolePermissions
+        .Select(rp => rp.Permission.Name.ToString())
+        .Distinct()
+        .ToList();
+
+    return (roleName, permissions);
+}
+
+private async Task<AuthResponse> BuildAuthResponseWithTokensAsync(
+    User user,
+    string roleName,
+    List<string> permissions)
+{
+    var authResponse = new AuthResponse
+    {
+        UserId = user.Id,
+        UserName = user.Name,
+        Email = user.Email,
+        Role = roleName,
+        Permissions = permissions,
+        IsAuthenticated = true,
+        Token = GenerateJwtToken(user, roleName, permissions)
+    };
+
+    var activeRefreshToken = user.RefreshTokens.FirstOrDefault(t => t.IsActive);
+    if (activeRefreshToken is not null)
+    {
+        authResponse.RefreshToken = activeRefreshToken.Token;
+        authResponse.RefreshTokenExpiration = activeRefreshToken.ExpiresOn;
+    }
+    else
+    {
+        var refreshToken = GenerateRefreshToken();
+        authResponse.RefreshToken = refreshToken.Token;
+        authResponse.RefreshTokenExpiration = refreshToken.ExpiresOn;
+        user.RefreshTokens.Add(refreshToken);
+        await _context.SaveChangesAsync();
+    }
+
+    return authResponse;
+}
 
     // public async Task<AuthResponse> RegisterAsync(RegisterRequest request)
     // {
@@ -179,6 +219,7 @@ public class AuthService : IAuthService
         };
 
     }
+
 
     public async Task<bool> LogoutAsync(RefreshTokenRequest request)
     {
