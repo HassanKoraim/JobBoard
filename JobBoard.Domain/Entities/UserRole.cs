@@ -5,7 +5,6 @@ namespace JobBoard.Domain.Entities;
 public class UserRole
 {
     public Guid Id { get; set; }
-    // @TODO: what's meaning of virtual
     public Guid UserId { get; set; }
     [ForeignKey(nameof(UserId))]
     public virtual User User { get; set; }

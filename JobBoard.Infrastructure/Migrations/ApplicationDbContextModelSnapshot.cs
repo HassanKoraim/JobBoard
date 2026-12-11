@@ -17,6 +17,55 @@ namespace JobBoard.Infrastructure.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.0");
 
+            modelBuilder.Entity("JobBoard.Domain.Entities.JobVacancy", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ExpiresAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<float?>("Salary")
+                        .HasColumnType("REAL");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("userId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("userId");
+
+                    b.ToTable("JobVacancies", (string)null);
+                });
+
             modelBuilder.Entity("JobBoard.Domain.Entities.Permission", b =>
                 {
                     b.Property<Guid>("Id")
@@ -203,6 +252,17 @@ namespace JobBoard.Infrastructure.Migrations
                     b.ToTable("userRoles", (string)null);
                 });
 
+            modelBuilder.Entity("JobBoard.Domain.Entities.JobVacancy", b =>
+                {
+                    b.HasOne("JobBoard.Domain.Entities.User", "User")
+                        .WithMany("JobVacancies")
+                        .HasForeignKey("userId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("JobBoard.Domain.Entities.RefreshToken", b =>
                 {
                     b.HasOne("JobBoard.Domain.Entities.User", null)
@@ -264,6 +324,8 @@ namespace JobBoard.Infrastructure.Migrations
 
             modelBuilder.Entity("JobBoard.Domain.Entities.User", b =>
                 {
+                    b.Navigation("JobVacancies");
+
                     b.Navigation("RefreshTokens");
 
                     b.Navigation("UserRoles");

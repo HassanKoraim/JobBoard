@@ -18,6 +18,7 @@ public class Program
             options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
         
         builder.Services.AddScoped<IAuthService, AuthService>();
+        builder.Services.AddScoped<IJobVacancyService, JobVacancyService>();
         // Configure JWT Bearer validation using appsettings.json
         var jwtKey = builder.Configuration["Jwt:Key"]
                      ?? throw new InvalidOperationException("Jwt:Key is missing from appsettings.json.");

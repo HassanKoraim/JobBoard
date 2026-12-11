@@ -9,6 +9,7 @@ public class User
     
     public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
     public List<RefreshToken>? RefreshTokens { get; set; }
+    public List<JobVacancy>? JobVacancies { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.Now;
     public DateTime? UpdatedAt { get; set; } = null;
     public DateTime? DeletedAt { get; set; } = null;
