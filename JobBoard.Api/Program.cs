@@ -19,6 +19,7 @@ public class Program
         
         builder.Services.AddScoped<IAuthService, AuthService>();
         builder.Services.AddScoped<IJobVacancyService, JobVacancyService>();
+        builder.Services.AddAutoMapper(cfg => { }, typeof(MappingConfig));
         // Configure JWT Bearer validation using appsettings.json
         var jwtKey = builder.Configuration["Jwt:Key"]
                      ?? throw new InvalidOperationException("Jwt:Key is missing from appsettings.json.");

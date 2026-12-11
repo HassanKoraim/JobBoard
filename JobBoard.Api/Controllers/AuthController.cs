@@ -31,7 +31,7 @@ public class AuthController : ControllerBase
                 return Unauthorized(new { message = ex.Message });
             }
         }
-
+        [Authorize]
         [HttpPost("Logout")]
         public async Task<IActionResult> Logout(RefreshTokenRequest dto)
         {
