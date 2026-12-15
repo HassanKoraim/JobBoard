@@ -95,5 +95,34 @@ public class JobVacancyController : Controller
             return BadRequest(ex.Message);
         }
     }
+
+    [Authorize(Roles = "Admin")]
+    [HttpPost("restore/{id}")]
+    public async Task<IActionResult> Restore(Guid id)
+    {
+        try
+        {
+            var response = await _jobVacancyService.RestoreAsync(id);
+            return Ok(response);
+        }
+        catch (ArgumentNullException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+    [Authorize(Roles = "Admin")]
+    [HttpPost("hardDelete/{id}")]
+    public async Task<IActionResult> HardDelete(Guid id)
+    {
+        try
+        {
+            var response = await _jobVacancyService.HardDeleteAsync(id);
+            return Ok(response);
+        }
+        catch (ArgumentNullException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
     
 }

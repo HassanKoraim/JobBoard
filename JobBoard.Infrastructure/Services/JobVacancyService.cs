@@ -103,4 +103,31 @@ public class JobVacancyService : IJobVacancyService
         await _context.SaveChangesAsync();
         return true;
     }
+
+    public async Task<bool> HardDeleteAsync(Guid jobVacancyId)
+    {
+        if (jobVacancyId == Guid.Empty)
+            throw new ArgumentNullException(nameof(jobVacancyId));
+        var jobVacanyFromDb =
+            await _context.JobVacancies.IgnoreQueryFilters().FirstOrDefaultAsync(x => x.Id == jobVacancyId)
+            ?? throw new ArgumentNullException("Job Vacancy not found");
+        _context.JobVacancies.Remove(jobVacanyFromDb);
+        await _context.SaveChangesAsync();
+        return true;
+    }
+
+    public async Task<bool> RestoreAsync(Guid jobVacancyId)
+    {
+        if (jobVacancyId == Guid.Empty)
+            throw new ArgumentNullException(nameof(jobVacancyId));
+        var jobVacanyFromDb =
+            await _context.JobVacancies.IgnoreQueryFilters().FirstOrDefaultAsync(x => x.Id == jobVacancyId)
+            ?? throw new ArgumentNullException("Job Vacancy not found");
+        if (jobVacanyFromDb.DeletedAt == null)
+            return false;
+        jobVacanyFromDb.DeletedAt = null;
+        _context.Update(jobVacanyFromDb);
+        await _context.SaveChangesAsync();
+        return true;
+    }
 }
