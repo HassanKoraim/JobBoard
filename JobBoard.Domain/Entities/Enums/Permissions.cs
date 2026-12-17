@@ -2,12 +2,9 @@ namespace JobBoard.Domain.Entities.Enums;
 
 public enum Permissions
 {
-    jobs_create,
-    jobs_update,
-    job_delete,
-    applications_submit,
-    applications_review,
-    applications_done,
-    test,
-    
+    CreateJobVacancy = 1,
+    UpdateJobVacancy = 2,
+    DeleteJobVacancy = 3,
+    HardDeleteJobVacancy = 4,
+    RestoreJobVacancy = 5,
 }

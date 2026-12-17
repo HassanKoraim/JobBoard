@@ -4,6 +4,7 @@ using System.Security.Claims;
 using JobBoard.Api.Extensions;
 using JobBoard.Application.Interfaces;
 using JobBoard.Domain.Entities;
+using JobBoard.Domain.Entities.Enums;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,7 +20,7 @@ public class JobVacancyController : Controller
     {
         _jobVacancyService = jobVacancyService;
     }
-    [Authorize(Roles = "Admin")]
+    [Authorize(Policy = nameof(Permissions.CreateJobVacancy))]
     [HttpPost("create")]
     public async Task<IActionResult> Create([FromBody] CreateJobVacancyRequest? request)
     {
@@ -65,7 +66,7 @@ public class JobVacancyController : Controller
         return Ok(jobVacanciesResponse);
     }
 
-    [Authorize(Roles = "Admin")]
+    [Authorize(Policy = nameof(Permissions.UpdateJobVacancy))]
     [HttpPut("update/{id}")]
     public async Task<IActionResult> Update(Guid id, [FromBody] UpdateJobVacancyRequest? request)
     {
@@ -81,7 +82,7 @@ public class JobVacancyController : Controller
      
     }
 
-    [Authorize(Roles = "Admin")]
+    [Authorize(Policy = nameof(Permissions.DeleteJobVacancy))]
     [HttpPost("delete/{id}")]
     public async Task<IActionResult> Delete(Guid id)
     {
@@ -96,7 +97,7 @@ public class JobVacancyController : Controller
         }
     }
 
-    [Authorize(Roles = "Admin")]
+    [Authorize(Policy = nameof(Permissions.RestoreJobVacancy))]
     [HttpPost("restore/{id}")]
     public async Task<IActionResult> Restore(Guid id)
     {
@@ -110,7 +111,7 @@ public class JobVacancyController : Controller
             return BadRequest(ex.Message);
         }
     }
-    [Authorize(Roles = "Admin")]
+    [Authorize(Policy = nameof(Permissions.HardDeleteJobVacancy))]
     [HttpPost("hardDelete/{id}")]
     public async Task<IActionResult> HardDelete(Guid id)
     {

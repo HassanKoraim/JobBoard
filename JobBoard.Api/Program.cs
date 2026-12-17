@@ -8,6 +8,7 @@ using System.Text;
 using JobBoard.Api.Filters;
 using JobBoard.Application.Validators.JobVacancies;
 using FluentValidation;
+using JobBoard.Domain.Entities.Enums;
 
 namespace JobBoard.Api;
 
@@ -46,7 +47,14 @@ public class Program
                 };
             });
         // Add services to the container.
-        builder.Services.AddAuthorization();
+        builder.Services.AddAuthorization(options =>
+        {
+            foreach (var permission in Enum.GetNames<Permissions>())
+            {
+                options.AddPolicy(permission, policy =>
+                    policy.RequireClaim("permission", permission));
+            }
+        });
 
         // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
         builder.Services.AddOpenApi();
