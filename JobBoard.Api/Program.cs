@@ -9,6 +9,9 @@ using JobBoard.Api.Filters;
 using JobBoard.Application.Validators.JobVacancies;
 using FluentValidation;
 using JobBoard.Domain.Entities.Enums;
+using Microsoft.Extensions.AI;
+using OpenAI;
+using System.ClientModel;
 
 namespace JobBoard.Api;
 
@@ -27,8 +30,27 @@ public class Program
         
         builder.Services.AddScoped<IAuthService, AuthService>();
         builder.Services.AddScoped<IJobVacancyService, JobVacancyService>();
+        builder.Services.AddScoped<IResumeService, ResumeService>();
+        builder.Services.AddScoped<IAiResumeParserService,AiResumeParserServiceResumeParserService>();                                                                                                                   
         builder.Services.AddAutoMapper(cfg => { }, typeof(MappingConfig));
-        // Configure JWT Bearer validation using appsettings.json
+        
+        // use Ai 
+        IConfigurationRoot config = new ConfigurationBuilder()
+            .AddUserSecrets<Program>()
+            .Build();
+        string model = config["ModelName"]
+                       ?? throw new InvalidOperationException("ModelName is missing from configuration / user secrets.");
+        string? key = config["OpenAIKey"];
+        builder.Services.AddChatClient(_ =>
+                new OpenAIClient(
+                        new ApiKeyCredential(key),
+                        new OpenAIClientOptions
+                        {
+                            Endpoint = new Uri("https://generativelanguage.googleapis.com/v1beta/openai/")
+                        })
+                    .GetChatClient(model)
+                    .AsIChatClient())
+            .UseLogging();
         var jwtKey = builder.Configuration["Jwt:Key"]
                      ?? throw new InvalidOperationException("Jwt:Key is missing from appsettings.json.");
 

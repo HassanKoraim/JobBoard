@@ -1,7 +1,6 @@
 using JobBoard.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.Identity.Client.RP;
 
 namespace JobBoard.Infrastructure.Persistence.Configurations;
 
@@ -18,5 +17,6 @@ public class UserConfiguration  : IEntityTypeConfiguration<User>
         builder.Property(x => x.CreatedAt).IsRequired();
         builder.Property(x => x.UpdatedAt);
         builder.Property(x => x.DeletedAt);
+        builder.HasQueryFilter(x => x.DeletedAt == null);
     }
 }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("JobBoard.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8e9acdf27b24cf7d9034d1f7b28a1fd56447e8f9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b0b8ae856814af58f0b0148e75fec1a55732c073")]
 [assembly: System.Reflection.AssemblyProductAttribute("JobBoard.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("JobBoard.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

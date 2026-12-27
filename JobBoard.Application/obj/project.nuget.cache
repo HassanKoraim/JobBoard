@@ -1,8 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "ajZUKvJTWyU=",
+  "dgSpecHash": "gggwYk3vts0=",
   "success": true,
   "projectFilePath": "/Users/hassankoraim/RiderProjects/JobBoard.Application/JobBoard.Application.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "/Users/hassankoraim/.nuget/packages/fluentvalidation/12.2.0/fluentvalidation.12.2.0.nupkg.sha512",
+    "/Users/hassankoraim/.nuget/packages/fluentvalidation.dependencyinjectionextensions/12.2.0/fluentvalidation.dependencyinjectionextensions.12.2.0.nupkg.sha512",
+    "/Users/hassankoraim/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/2.1.0/microsoft.extensions.dependencyinjection.abstractions.2.1.0.nupkg.sha512"
+  ],
   "logs": []
 }

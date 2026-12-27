@@ -4,13 +4,16 @@
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-    </PropertyGroup>
+      <UserSecretsId>ad1e50dc-e297-46db-b467-90c826d314a1</UserSecretsId>
+  </PropertyGroup>
 
     <ItemGroup>
       <ProjectReference Include="..\JobBoard.Application\JobBoard.Application.csproj" />
     </ItemGroup>
 
     <ItemGroup>
+      <PackageReference Include="AutoMapper" Version="17.0.0" />
+      <PackageReference Include="DocumentFormat.OpenXml" Version="3.5.1" />
       <PackageReference Include="HiNetCloud.Microsoft.Extensions.Configuration.Abstractions" Version="24.8.10.9" />
       <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.0" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
@@ -19,7 +22,14 @@
       </PackageReference>
       <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.0" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
+      <PackageReference Include="Microsoft.Extensions.AI" Version="11.1.0" />
+<!--      <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.1.0" />-->
+      <PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.1" />
+      <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.1" />
       <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="10.0.0" />
+      <PackageReference Include="OpenAI" Version="2.15.0" />
+      <PackageReference Include="UglyToad.PdfPig" Version="1.7.0-custom-5" />
+      <PackageReference Include="UglyToad.PdfPig.DocumentLayoutAnalysis" Version="1.7.0-custom-5" />
     </ItemGroup>
 
     <ItemGroup>

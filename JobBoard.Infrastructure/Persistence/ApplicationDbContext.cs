@@ -17,6 +17,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<RolePermissions> RolePermissions => Set<RolePermissions>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
     public DbSet<JobVacancy> JobVacancies => Set<JobVacancy>();
+    public DbSet<Resume> Resumes => Set<Resume>();
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

@@ -1,3 +1,4 @@
+using DocumentFormat.OpenXml.Wordprocessing;
 using JobBoard.Domain.Entities;
 using JobBoard.Domain.Entities.Enums;
 using Microsoft.EntityFrameworkCore;
@@ -31,13 +32,11 @@ public class DbInitializer
         // 2. Single source of truth for all permissions (add future permissions here)
         var allPermissions = new List<Permission>
         {
-            new() { Name = Permissions.jobs_create, Description = "Create job postings" },
-            new() { Name = Permissions.jobs_update, Description = "Edit job postings" },
-            new() { Name = Permissions.job_delete, Description = "Delete job postings" },
-            new() { Name = Permissions.applications_submit, Description = "Apply to job postings" },
-            new() { Name = Permissions.applications_review, Description = "Review candidate applications" },
-            new() { Name = Permissions.applications_done, Description = "for testing" },
-            new() { Name = Permissions.test, Description = "for testing 2" },
+            new() { Name = Permissions.CreateJobVacancy, Description = "Create job Vacancy" },
+            new() { Name = Permissions.UpdateJobVacancy, Description = "Edit job Vacancy" },
+            new() { Name = Permissions.DeleteJobVacancy, Description = "Delete job Vacancy" },
+            new() { Name = Permissions.RestoreJobVacancy, Description = "Restore job Vacancy" },
+            new() { Name = Permissions.HardDeleteJobVacancy, Description =  "Hard Delete job Vacancy" },
         };
 
         // Insert only permissions that do not exist in the database yet

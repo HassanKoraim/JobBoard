@@ -127,6 +127,62 @@ namespace JobBoard.Infrastructure.Migrations
                     b.ToTable("RefreshTokens", (string)null);
                 });
 
+            modelBuilder.Entity("JobBoard.Domain.Entities.Resume", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("AiInsights")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ContactDetails")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Education")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Experience")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FileUrl")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RawText")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Skills")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Summary")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Resumes", (string)null);
+                });
+
             modelBuilder.Entity("JobBoard.Domain.Entities.Role", b =>
                 {
                     b.Property<Guid>("Id")
@@ -272,6 +328,17 @@ namespace JobBoard.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("JobBoard.Domain.Entities.Resume", b =>
+                {
+                    b.HasOne("JobBoard.Domain.Entities.User", "User")
+                        .WithMany("Resumes")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("JobBoard.Domain.Entities.RolePermissions", b =>
                 {
                     b.HasOne("JobBoard.Domain.Entities.Permission", "Permission")
@@ -327,6 +394,8 @@ namespace JobBoard.Infrastructure.Migrations
                     b.Navigation("JobVacancies");
 
                     b.Navigation("RefreshTokens");
+
+                    b.Navigation("Resumes");
 
                     b.Navigation("UserRoles");
                 });

@@ -1,14 +1,13 @@
 using FluentValidation;
-using FluentValidation.Validators;
 using JobBoard.Application.DTOs.JobVacancy;
 using JobBoard.Domain.Entities.Enums;
 
 namespace JobBoard.Application.Validators.JobVacancies;
 
-public class CreateJobVacancyRequestValidator : AbstractValidator<CreateJobVacancyRequest>
+public class UpdateJobVacancyRequestValidator : AbstractValidator<UpdateJobVacancyRequest>
 {
     private static readonly JobVacanciesType[] AllowedTypes = [JobVacanciesType.Contract, JobVacanciesType.FullTime, JobVacanciesType.Hybrid];
-    public CreateJobVacancyRequestValidator()
+    public UpdateJobVacancyRequestValidator()
     {
         RuleFor(x => x.Title)
             .NotEmpty().WithMessage("Title is required");
